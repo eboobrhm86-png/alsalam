@@ -210,7 +210,23 @@ const checks=(key,label,value)=>({key,label,type:'checkbox',value});
 const accounts=()=>({key:'account',label:'من / إلى حساب',options:[{value:'cash',label:'نقد'},{value:'bank',label:'حساب مصرفي'}]});
 const clientsSelect=()=>({key:'client_id',label:'العميل',required:true,options:state.data.clients.filter(x=>isTrue(x.active)).map(x=>({value:x.id,label:x.name}))});
 const optionalClient=()=>({key:'client_id',label:'ربط بعميل (اختياري)',options:[{value:'',label:'مصروف عام للشركة'},...state.data.clients.map(x=>({value:x.id,label:x.name}))]});
-function addClientModal(x){showModal(x?'تعديل عميل':'إضافة عميل',[txt('name','اسم العميل',x?.name),num('contract_value','قيمة العقد الشهرية المرجعية',x?.contract_value),...(x?[checks('active','العميل نشط',isTrue(x.active))]:[])],p=>x?api('updateClient',{...p,id:x.id,active:!!p.active}):api('addClient',p));}
+function addClientModal(x){
+ if(x){showModal('تعديل عميل',[txt('name','اسم العميل',x.name),num('contract_value','قيمة العقد الشهرية المرجعية',x.contract_value),checks('active','العميل نشط',isTrue(x.active))],p=>api('updateClient',{...p,id:x.id,active:!!p.active}));return;}
+ showModal('إضافة عميل',[txt('name','اسم العميل'),
+  {key:'invoice_amount',label:'مبلغ العميل (يُسجَّل إيراداً)',type:'number',value:'',min:0},
+  months('service_month','شهر الخدمة'),
+  {key:'due_date',label:'تاريخ استحقاق الدفع',type:'date',value:today()},
+  {key:'description',label:'وصف الخدمة',type:'text',value:'خدمات تسويق وإنتاج محتوى',wide:true},
+  checks('received','استلمت المبلغ',false),
+  {key:'receipt_amount',label:'المبلغ المقبوض',type:'number',value:'',min:0},
+  {key:'receipt_date',label:'تاريخ القبض',type:'date',value:today()},
+  {...accounts(),label:'استُلم في حساب'},
+  {key:'contract_value',label:'قيمة العقد الشهرية المرجعية (اختياري — لا تُحسب إيراداً)',type:'number',value:'',min:0,wide:true}
+ ],p=>api('addClient',p));
+ const f=k=>$('#modalForm [name='+k+']'), wrap=k=>f(k).closest('.field');
+ const sync=()=>{const on=f('received').checked;['receipt_amount','receipt_date','account'].forEach(k=>wrap(k).style.display=on?'':'none');if(on&&!f('receipt_amount').value)f('receipt_amount').value=f('invoice_amount').value;};
+ f('received').addEventListener('change',sync);f('invoice_amount').addEventListener('input',()=>{if(f('received').checked)f('receipt_amount').value=f('invoice_amount').value;});sync();
+}
 function addEmployeeModal(x){
  const policy={key:'incentive_policy',label:'نظام الحوافز',options:[
   {value:'manual_limited',label:'حافز يدوي حتى 15,000 د.ع بالشهر'},

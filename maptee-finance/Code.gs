@@ -107,9 +107,33 @@ function getAppData(month) {
 
 function addClient(p) {
   return mutate_('إضافة عميل','clients',() => {
-    let name=text_(p.name,90), value=moneyNonNegative_(p.contract_value);
-    append_('clients',{id:id_(),name:name,contract_value:value,active:true,created_at:now_()});
+    const name=text_(p.name,90), value=moneyNonNegative_(p.contract_value===''||p.contract_value===undefined?0:p.contract_value);
+    if(read_('clients').some(c=>String(c.name).trim()===name)) throw new Error('يوجد عميل بنفس الاسم');
+    const hasInvoice=p.invoice_amount!==''&&p.invoice_amount!==undefined&&p.invoice_amount!==null&&Number(p.invoice_amount)!==0;
+    const received=isTrue_(p.received);
+    if(received&&!hasInvoice) throw new Error('أدخل مبلغ العميل حتى يُسجَّل المقبوض');
+    let inv=null, rec=null;
+    if(hasInvoice){
+      const amount=moneyPositive_(p.invoice_amount);
+      inv={id:id_(),client_id:'',service_month:month_(p.service_month),amount:amount,due_date:date_(p.due_date||today_()),
+        description:optional_(p.description||'خدمات تسويق — مُدخلة عند إضافة العميل',140),created_at:now_(),voided:false,void_reason:''};
+      if(received){
+        const ra=moneyPositive_(p.receipt_amount===''||p.receipt_amount===undefined?amount:p.receipt_amount);
+        if(ra>amount) throw new Error('المقبوض أكبر من مبلغ الفاتورة');
+        rec={id:id_(),invoice_id:inv.id,date:cashDate_(p.receipt_date),amount:ra,account:account_(p.account),
+          notes:optional_(p.notes,140),created_at:now_(),voided:false,void_reason:''};
+      }
+    }
+    const clientId=id_();
+    append_('clients',{id:clientId,name:name,contract_value:value,active:true,created_at:now_()});
+    if(inv){inv.client_id=clientId;append_('invoices',inv);auditInsert_('إصدار فاتورة مع إضافة عميل','invoices',inv);}
+    if(rec){append_('receipts',rec);auditInsert_('قبض مع إضافة عميل','receipts',rec);}
   });
+}
+/** mutate_ audits one table only; log extra rows created in the same action. */
+function auditInsert_(action,key,row) {
+  append_('audit',{id:id_(),created_at:now_(),action:action,sheet:key,record_id:row.id,
+    detail:JSON.stringify([{before:null,after:row}]).slice(0,30000)});
 }
 function updateClient(p) {
   return mutate_('تعديل عميل','clients',() => {
