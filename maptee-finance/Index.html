@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b33">
+  <title>Maptee Finance</title>
+  <style>
+    :root{--navy:#102b33;--dark:#17353d;--teal:#0f766e;--mint:#e8f5f0;--bg:#f5f7f7;--paper:#fff;--line:#e1e9e8;--ink:#19313b;--sub:#697e85;--red:#b84b4b;--amber:#aa741e;--shadow:0 10px 34px rgba(21,52,60,.035)}
+    *{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:Tahoma,Arial,sans-serif;background:var(--bg);font-size:14px;line-height:1.65}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:var(--teal)}
+    .layout{display:grid;grid-template-columns:245px minmax(0,1fr);min-height:100vh}
+    aside{background:var(--navy);color:#fff;padding:29px 15px;position:sticky;top:0;height:100vh;align-self:start;display:flex;flex-direction:column;gap:26px}
+    .brand{padding:0 16px}.brand b{font-size:23px;letter-spacing:.05em;color:white;display:block}.brand small{font-size:11px;color:#b8d1d2;letter-spacing:.1em}
+    .nav{display:grid;gap:7px}.nav button{display:flex;align-items:center;text-align:right;gap:12px;border:0;background:transparent;color:#cedddd;padding:12px 15px;border-radius:12px;font-size:13px;font-weight:bold}
+    .nav button:hover{background:#1e4650}.nav button.active{background:#e7f4ef;color:var(--navy)}
+    .nav i{display:inline-grid;place-items:center;width:22px;height:22px;font-style:normal;font-size:17px}
+    .sidebar-note{margin-top:auto;border-top:1px solid #34505a;padding:16px 13px 0;color:#acc3c7;font-size:11px;line-height:1.9}
+    main{min-width:0;padding:30px clamp(18px,3vw,52px) 65px;max-width:1600px;width:100%;margin-inline:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px;flex-wrap:wrap}
+    .eyebrow{color:var(--teal);font-size:11px;font-weight:800;letter-spacing:.06em}.page-title{font-size:clamp(22px,2.2vw,32px);font-weight:900;line-height:1.25;margin:7px 0 2px}
+    .subtitle{color:var(--sub);margin:6px 0 0;font-size:12px}.top-actions,.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+    .btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:9px 14px;font-weight:700;white-space:nowrap}
+    .btn:hover{border-color:#9cbfba}.btn.primary{background:var(--teal);color:white;border-color:var(--teal)}
+    .btn.dark{background:var(--navy);color:white;border-color:var(--navy)}.btn.danger{color:var(--red);border-color:#f0d8d8}.btn.small{font-size:11px;padding:5px 9px;border-radius:8px}
+    .month{border:1px solid var(--line);padding:9px 12px;border-radius:10px;background:white;color:var(--ink);font-weight:bold;direction:ltr}
+    .notice{border:1px solid #e4ded1;background:#fffaf0;color:#8b672a;border-radius:13px;padding:12px 16px;font-size:12px;margin-bottom:18px}
+    .notice.blue{background:#eaf5f4;border-color:#d8e9e7;color:#375e62}
+    .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:17px 0 20px}
+    .stat{background:var(--paper);padding:19px 20px;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);min-width:0}
+    .stat .label{font-size:11px;color:var(--sub);font-weight:700}.stat .value{font-size:clamp(17px,1.8vw,27px);font-weight:900;letter-spacing:-.035em;margin-top:7px;overflow-wrap:anywhere;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+    .stat .hint{font-size:10px;color:var(--sub);margin-top:6px}.stat.emph{background:var(--navy);color:white;border-color:var(--navy)}.stat.emph .label,.stat.emph .hint{color:#aaceca}.stat.negative .value{color:var(--red)}
+    .grid2{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}.grid2.equal{grid-template-columns:1fr 1fr}
+    .panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);padding:21px;min-width:0;margin-bottom:17px}
+    .panelhead{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px;flex-wrap:wrap}.panelhead h2{margin:0;font-size:15px;font-weight:900}.panelhead p{font-size:11px;color:var(--sub);margin:3px 0 0}
+    .stack{display:grid;gap:12px}.item{display:flex;justify-content:space-between;gap:12px;align-items:center;padding-bottom:11px;border-bottom:1px solid var(--line)}.item:last-child{border-bottom:0;padding-bottom:0}
+    .item .n{font-size:12px;font-weight:800}.item small{color:var(--sub);font-size:10px;display:block}.item strong{white-space:nowrap;font-size:12px;direction:ltr}
+    .tablewrap{overflow:auto;width:100%}table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;min-width:650px}
+    th{font-size:10px;color:#83969c;letter-spacing:.01em;font-weight:800;border-bottom:1px solid var(--line);padding:12px 11px;background:#fafcfb}
+    td{padding:13px 11px;font-size:12px;border-bottom:1px solid #edf1f1}tbody tr:hover{background:#fbfdfc}tr:last-child td{border-bottom:0}
+    .num{direction:ltr;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.muted{color:var(--sub)}
+    .pill{display:inline-block;padding:3px 10px;background:#ecf6f2;color:var(--teal);border-radius:20px;font-size:10px;font-weight:800}
+    .pill.warn{color:#996720;background:#fff5df}.pill.bad{background:#fceeee;color:var(--red)}.pill.gray{color:#6b7d80;background:#f0f3f4}
+    .empty{padding:31px 12px;text-align:center;color:var(--sub);font-size:12px}.mini-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .balance{background:var(--mint);border:1px solid #d5e8e2;border-radius:12px;padding:15px}.balance small{display:block;color:var(--teal);font-weight:800;font-size:11px}.balance b{font-size:19px;direction:ltr;display:block;margin-top:6px}
+    .barline{display:grid;grid-template-columns:100px 1fr 115px;align-items:center;gap:12px;margin:15px 0;font-size:11px}.barbg{background:#f0f4f4;border-radius:8px;height:11px;overflow:hidden}.barfill{height:100%;background:#478e85;border-radius:8px;min-width:0}.barfill.red{background:#db9290}.barfill.blue{background:#739eae}.barline b{font-size:11px;direction:ltr;text-align:right}
+    .modal-bg{position:fixed;inset:0;z-index:99;background:rgba(7,30,37,.53);display:none;align-items:center;justify-content:center;padding:18px;overflow:auto}
+    .modal-bg.open{display:flex}.modal{background:white;border-radius:19px;padding:25px;width:100%;max-width:530px;max-height:calc(100vh - 40px);overflow:auto;box-shadow:0 25px 100px #001b2845}
+    .modal-title{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal h3{font-size:19px;margin:0}.close{font-size:22px;line-height:1;background:#f1f4f4;color:#45585c;border:0;border-radius:9px;width:32px;height:32px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 12px;margin:22px 0}.field{display:flex;flex-direction:column;gap:6px}.field.wide{grid-column:span 2}.field label{font-size:11px;color:#526f76;font-weight:800}
+    .field input,.field select,.field textarea{width:100%;background:#fbfcfc;border:1px solid #dce5e4;border-radius:9px;padding:10px 12px;outline:0;font-size:13px;color:var(--ink)}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal)}.field input[type=checkbox]{width:18px;height:18px}
+    .foot{display:flex;gap:10px;justify-content:flex-end}.footer{margin-top:25px;text-align:center;font-size:10px;color:#91a2a5}
+    .toast{position:fixed;left:18px;bottom:18px;z-index:120;background:#143e42;color:white;max-width:360px;padding:12px 17px;border-radius:12px;box-shadow:0 16px 40px #10252b40;display:none;font-size:12px}.toast.show{display:block}.toast.error{background:#9e3c3c}
+    .loading{min-height:55vh;display:grid;place-items:center;color:var(--sub);font-size:13px}.dot{width:20px;height:20px;border:3px solid #cadfd9;border-top-color:var(--teal);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
+    @media(max-width:1090px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+    @media(max-width:760px){.layout{display:block}aside{height:auto;position:relative;padding:14px 12px 8px;gap:9px}.brand{padding:0 6px}.brand b{font-size:17px}.brand small{display:none}.nav{display:flex;overflow:auto;scrollbar-width:none;gap:5px}.nav button{white-space:nowrap;padding:8px 11px;font-size:11px}.nav i{font-size:14px;width:auto}.sidebar-note{display:none}main{padding:20px 15px 50px}.topbar{align-items:stretch}.top-actions{width:100%}.page-title{font-size:24px}.stats{gap:10px}.stat{padding:14px}.stat .value{font-size:20px}.panel{padding:16px}.barline{grid-template-columns:74px 1fr 88px;gap:7px}.mini-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.wide{grid-column:auto}}
+  </style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand"><b>MAPTEE <span style="color:#92d1bc">FINANCE</span></b><small>FINANCIAL CONTROL CENTER</small></div>
+  <nav class="nav" id="nav">
+    <button data-tab="dashboard" class="active"><i>◫</i> الرئيسية</button>
+    <button data-tab="invoices"><i>▤</i> الإيرادات</button>
+    <button data-tab="expenses"><i>◈</i> المصاريف</button>
+    <button data-tab="payroll"><i>▦</i> الرواتب</button>
+    <button data-tab="clients"><i>♧</i> العملاء</button>
+    <button data-tab="employees"><i>♙</i> الموظفين</button>
+    <button data-tab="settings"><i>⚙</i> الإعدادات</button>
+  </nav>
+  <div class="sidebar-note">الإدارة المالية لخارطتي<br>دينار عراقي · توقيت بغداد<br>بيانات خاصة بحساب Google المالك</div>
+</aside>
+<main>
+  <div class="topbar">
+    <div><div class="eyebrow">خارطتي / الإدارة المالية</div><h1 class="page-title" id="heading">لوحة السيطرة المالية</h1><p class="subtitle" id="subtitle">الإيرادات، الكلف، والسيولة بمكان واحد.</p></div>
+    <div class="top-actions"><input id="month" class="month" type="month" aria-label="الشهر"><button class="btn" id="refresh">↻ تحديث</button><button class="btn primary" id="quick">+ إضافة حركة</button></div>
+  </div>
+  <div id="content"><div class="loading"><div><div class="dot"></div>جاري تحميل بيانات خارطتي...</div></div></div>
+  <div class="footer">MAPTEE FINANCE · GOOGLE APPS SCRIPT · GOOGLE SHEETS</div>
+</main>
+</div>
+<div class="modal-bg" id="modalBg"><div class="modal"><div class="modal-title"><h3 id="modalTitle"></h3><button type="button" id="closeModal" class="close">×</button></div><form id="modalForm"><div id="formFields" class="form-grid"></div><div class="foot"><button type="button" class="btn" id="cancelModal">إلغاء</button><button type="submit" class="btn primary" id="saveModal">حفظ</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const state = {tab:'dashboard',month:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Baghdad'}).slice(0,7),data:null,busy:false,onSave:null};
+const format = n => Number(n||0).toLocaleString('en-US',{maximumFractionDigits:0});
+const iq = n => format(n)+' د.ع';
+const esc = v => String(v===undefined||v===null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today = () => state.data?.meta?.today || new Date().toISOString().slice(0,10);
+const accountName = a => a==='bank'?'حساب مصرفي':'نقد';
+const names = key => Object.fromEntries((state.data?.[key]||[]).map(x=>[x.id,x.name]));
+const monthTitle = () => state.month;
+const isTrue = v => v===true || v==='TRUE' || v==='true';
+const api = (name,...params) => new Promise((resolve,reject) => {
+  if(!window.google?.script?.run){reject(new Error('هذه الواجهة تعمل داخل Google Apps Script بعد النشر.'));return;}
+  google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e?.message||String(e))))[name](...params);
+});
+const titleMap={dashboard:['لوحة السيطرة المالية','صورة مختصرة عن ربحية الشركة والسيولة والالتزامات.'],invoices:['إيرادات العملاء','الفواتير غير المقبوضات: تابع كل واحدة بشكل مستقل.'],expenses:['المصاريف التشغيلية','المصاريف الثابتة، المتغيرة، والمدفوعة وغير المدفوعة.'],payroll:['رواتب الفريق','الاستحقاقات تختلف عن دفعات الرواتب النقدية.'],clients:['إدارة العملاء','العقود المرجعية وربحية العملاء الأولية.'],employees:['فريق خارطتي','رواتب الموظفين والبيانات الأساسية.'],settings:['الإعدادات المالية','الحسابات، الأرصدة الافتتاحية والالتزامات المتكررة.']};
+function toast(s,err=false){const el=$('#toast');el.textContent=s;el.className='toast show'+(err?' error':'');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.className='toast',4200);}
+function setBusy(x){state.busy=x;$('#refresh').disabled=x;$('#quick').disabled=x;$('#saveModal').disabled=x;}
+async function refresh(){
+ if(state.busy)return;setBusy(true);$('#content').innerHTML='<div class="loading"><div><div class="dot"></div>جاري تحميل البيانات...</div></div>';
+ try{state.data=await api('getAppData',state.month);render();}
+ catch(e){$('#content').innerHTML=`<div class="panel"><h2>تعذر فتح النظام</h2><p class="muted">${esc(e.message)}</p><p>تأكد من تشغيل <code>setupMapteeFinance</code> مرة واحدة، ثم تحديث نسخة النشر.</p><button class="btn primary" onclick="refresh()">إعادة المحاولة</button></div>`;toast(e.message,true);}
+ finally{setBusy(false);}
+}
+function changeTab(tab){state.tab=tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));render();window.scrollTo({top:0,behavior:'smooth'});}
+function render(){
+ const [t,s]=titleMap[state.tab];$('#heading').textContent=t;$('#subtitle').textContent=s;
+ if(!state.data)return;
+ const view={dashboard:dashboard,invoices:invoicesView,expenses:expensesView,payroll:payrollView,clients:clientsView,employees:employeesView,settings:settingsView};
+ $('#content').innerHTML=view[state.tab]();
+}
+function card(label,value,hint='',cls=''){return `<article class="stat ${cls}"><div class="label">${esc(label)}</div><div class="value">${esc(value)}</div><div class="hint">${esc(hint)}</div></article>`;}
+function header(title,description='',action=''){return `<div class="panelhead"><div><h2>${esc(title)}</h2>${description?`<p>${esc(description)}</p>`:''}</div>${action}</div>`;}
+function empty(s){return `<div class="empty">${esc(s)}</div>`;}
+function pill(text,kind=''){return `<span class="pill ${kind}">${esc(text)}</span>`;}
+function table(head,rows,emptyText){return rows.length?`<div class="tablewrap"><table><thead><tr>${head.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`:empty(emptyText||'لا توجد بيانات مسجلة.');}
+function bar(label,value,maximum,kind=''){const width=maximum>0?Math.min(100,Math.abs(value)/maximum*100):0;return `<div class="barline"><span>${esc(label)}</span><div class="barbg"><div class="barfill ${kind}" style="width:${width}%"></div></div><b>${format(value)}</b></div>`;}
+function dashboard(){
+ const d=state.data,s=d.summary;
+ const maximum=Math.max(s.revenue,s.wages,s.operating,Math.max(0,s.estimatedProfit),1);
+ const unpaidInvoices=d.invoices.filter(i=>i.remaining>0).sort((a,b)=>String(a.due_date).localeCompare(String(b.due_date))).slice(0,5);
+ const balances=s.accounts;
+ const sales=s.revenue;
+ const warning = `<div class="notice">الأرقام مبنية على القيود المسجلة. رواتب الفريق وبنود المصاريف الثابتة مستوردة كبيانات أولية وتحتاج تدقيق. الربح هنا تشغيلي تقديري قبل الضرائب والمخصصات الأخرى.</div>`;
+ return `${warning}
+ <section class="stats">${card('إيرادات الشهر',iq(s.revenue),'قيمة فواتير الشهر')}${card('رواتب مستحقة',iq(s.wages),'محسوبة من نسخة الرواتب للشهر')}${card('مصاريف تشغيل',iq(s.operating),'مدفوعة وغير مدفوعة')}${card('النتيجة التشغيلية',iq(s.estimatedProfit),'قبل الضرائب والكلف غير المسجلة',s.estimatedProfit<0?'negative':'emph')}</section>
+ <section class="grid2"><div class="panel">${header('توزيع الإيرادات والكلف','من القيود الخاصة بشهر '+state.month)}${bar('إيرادات',s.revenue,maximum)}${bar('رواتب',s.wages,maximum,'blue')}${bar('تشغيل',s.operating,maximum,'red')}${bar('الربح',Math.max(0,s.estimatedProfit),maximum)}<div class="notice blue" style="margin:17px 0 0">قيمة العقد المرجعية للعميل لا تدخل بالإيرادات إلا بعد إصدار فاتورة مرتبطة بالشهر.</div></div>
+ <div class="panel">${header('حركة السيولة','المقبوض والمدفوع فعلياً خلال الشهر')}<div class="stack">
+ <div class="item"><div><span class="n">المقبوضات</span><small>من فواتير العملاء</small></div><strong>${iq(s.cashIn)}</strong></div>
+ <div class="item"><div><span class="n">المدفوعات</span><small>مصاريف ورواتب مسددة</small></div><strong>${iq(s.cashOut)}</strong></div>
+ <div class="item"><div><span class="n">صافي الحركة النقدية</span><small>من دون احتساب التحويلات الداخلية</small></div><strong>${iq(s.netCashChange)}</strong></div>
+ </div><div class="mini-grid" style="margin-top:19px"><div class="balance"><small>الصندوق النقدي</small><b>${balances.cash===null?'لم يُحدّد':iq(balances.cash)}</b></div><div class="balance"><small>الحساب المصرفي</small><b>${balances.bank===null?'لم يُحدّد':iq(balances.bank)}</b></div></div>
+ ${balances.cash===null?'<p class="muted" style="font-size:11px">أدخل الأرصدة الافتتاحية من الإعدادات حتى يظهر الرصيد الفعلي.</p>':''}</div></section>
+ <section class="grid2 equal"><div class="panel">${header('الذمم والالتزامات','أرقام تحتاج متابعة')}<div class="stack"><div class="item"><div><span class="n">مستحقات العملاء</span><small>جميع الفواتير غير المكتملة</small></div><strong>${iq(s.outstanding)}</strong></div><div class="item"><div><span class="n">مصاريف لم تُسدّد</span><small>من جميع الأشهر</small></div><strong>${iq(s.unpaidExpenses)}</strong></div><div class="item"><div><span class="n">رواتب الشهر المتبقية</span><small>استحقاق هذا الشهر ناقص دفعاته</small></div><strong>${iq(s.wagesOwedForPeriod)}</strong></div></div></div>
+ <div class="panel">${header('فواتير بانتظار القبض','أقرب مواعيد الاستحقاق')}${unpaidInvoices.length?`<div class="stack">${unpaidInvoices.map(i=>`<div class="item"><div><div class="n">${esc(names('clients')[i.client_id]||'عميل')}</div><small>${esc(i.due_date)} · ${i.overdue?'متأخرة':'بانتظار الدفع'}</small></div><strong>${iq(i.remaining)}</strong></div>`).join('')}</div>`:empty('ما عندك فواتير غير مسددة مسجلة.')}</div></section>
+ <div class="panel">${header('مساهمة العملاء','الإيراد ناقص المصاريف المرتبطة مباشرة بالعميل؛ قبل توزيع الرواتب والمصاريف العامة')}${table(['العميل','الإيراد','مصروف مباشر','المتبقي قبل التكاليف المشتركة'],d.profitability.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="num">${iq(x.revenue)}</td><td class="num">${iq(x.direct_costs)}</td><td class="num">${iq(x.contribution)}</td></tr>`),'أضف فواتير وتكاليف مربوطة بالعملاء حتى تظهر مساهمة كل عميل.')}</div>`;
+}
+function invoicesView(){
+ const d=state.data, list=d.invoices.filter(i=>i.service_month===state.month);
+ const rows=list.map(x=>`<tr><td><b>${esc(names('clients')[x.client_id]||'—')}</b><br><span class="muted">${esc(x.description||'فاتورة خدمات')}</span></td><td>${esc(x.due_date)}</td><td class="num">${iq(x.amount)}</td><td class="num">${iq(x.paid_amount)}</td><td class="num">${iq(x.remaining)}</td><td>${x.remaining<=0?pill('مسددة'):x.overdue?pill('متأخرة','bad'):pill('بانتظار القبض','warn')}</td><td>${x.remaining>0?`<button class="btn small primary" data-act="receipt" data-id="${esc(x.id)}">قبض</button>`:''}<button class="btn small danger" data-act="void" data-table="invoices" data-id="${esc(x.id)}">إلغاء</button></td></tr>`);
+ const rec=d.receipts.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>{const invoice=d.invoices.find(i=>i.id===x.invoice_id);return `<tr><td>${esc(x.date)}</td><td>${esc(invoice?names('clients')[invoice.client_id]:'—')}</td><td class="num">${iq(x.amount)}</td><td>${accountName(x.account)}</td><td><button class="btn small danger" data-act="void" data-table="receipts" data-id="${esc(x.id)}">إلغاء القيد</button></td></tr>`;});
+ return `<div class="panel">${header('فواتير خدمات '+state.month,'تُحتسب بالإيرادات حتى لو لم تُقبض.',`<button class="btn primary" data-act="invoice">+ فاتورة جديدة</button>`)}${table(['العميل','استحقاق الدفع','قيمة الفاتورة','المقبوض','المتبقي','الحالة','إجراء'],rows,'لا توجد فواتير لهذا الشهر.')}</div><div class="panel">${header('المقبوضات النقدية هذا الشهر','الدفعات المستلمة فعلياً')}${table(['التاريخ','العميل','المبلغ','الحساب','إجراء'],rec,'ماكو مقبوضات مسجلة لهذا الشهر.')}</div>`;
+}
+function expensesView(){
+ const rows=state.data.expenses.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<tr><td>${esc(x.date)}</td><td><b>${esc(x.description)}</b><br><span class="muted">${x.recurring_id?'متكرر · ':''}${esc(x.category)}</span></td><td>${esc(names('clients')[x.client_id]||'—')}</td><td class="num">${iq(x.amount)}</td><td>${isTrue(x.paid)?pill('مدفوع'):pill('مستحق','warn')}</td><td>${isTrue(x.paid)?esc(x.paid_at)+' · '+accountName(x.account):'—'}</td><td><button class="btn small" data-act="edit-expense" data-id="${esc(x.id)}">${isTrue(x.paid)?'تعديل':'دفع / تعديل'}</button> <button class="btn small danger" data-act="void" data-table="expenses" data-id="${esc(x.id)}">إلغاء</button></td></tr>`);
+ return `<div class="notice blue">يتم إنشاء الإيجار والكهرباء والإنترنت والاشتراكات كاستحقاقات شهرية تلقائياً. عدّل مبلغ الكهرباء إلى قيمة الفاتورة الفعلية قبل تسجيل الدفع. لا تسجلها مرة ثانية كمصروف جديد.</div><div class="panel">${header('مصروفات '+state.month,'المصروف يدخل بحساب الربح بمجرد تسجيل استحقاقه، ويؤثر على الصندوق عند دفعه.',`<button class="btn primary" data-act="expense">+ مصروف جديد</button>`)}${table(['التاريخ','البند','عميل مرتبط','المبلغ','الحالة','الدفع','إجراء'],rows,'لا توجد مصروفات مسجلة.')}</div>`;
+}
+function payrollView(){
+ const d=state.data, bonuses=d.incentives||[];
+ const rows=d.accruals.map(a=>{
+  const emp=d.employees.find(e=>e.id===a.employee_id)||{};
+  const bonus=bonuses.filter(b=>b.employee_id===a.employee_id).reduce((s,b)=>s+Number(b.amount||0),0);
+  const total=Number(a.amount)+bonus;
+  const payments=d.payroll.filter(p=>p.employee_id===a.employee_id && !isTrue(p.voided));
+  const paid=payments.reduce((s,p)=>s+Number(p.amount),0),due=Math.max(0,total-paid);
+  const limitText=emp.incentive_policy==='open'?'مفتوح':emp.incentive_policy==='none'?'—':iq(emp.incentive_limit||15000);
+  return `<tr><td><b>${esc(a.name)}</b></td><td class="num">${iq(a.amount)}</td><td class="num">${iq(bonus)}</td><td class="num">${iq(total)}</td><td class="num">${iq(paid)}</td><td class="num">${iq(due)}</td><td>${due===0?pill('مكتمل'):pill('متبقي','warn')}<br><small class="muted">حافز: ${esc(limitText)}</small></td><td>${due>0?`<button class="btn small primary" data-act="pay" data-id="${esc(a.employee_id)}">دفع</button>`:''}${isTrue(emp.active) && emp.incentive_policy!=='none'?` <button class="btn small" data-act="incentive" data-id="${esc(a.employee_id)}">+ حافز</button>`:''}</td></tr>`;
+ });
+ const pays=d.payroll.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(p=>`<tr><td>${esc(p.date)}</td><td>${esc(names('employees')[p.employee_id])}</td><td class="num">${iq(p.amount)}</td><td>${accountName(p.account)}</td><td><button class="btn small danger" data-act="void" data-table="payroll" data-id="${esc(p.id)}">إلغاء القيد</button></td></tr>`);
+ const bonusRows=bonuses.map(b=>`<tr><td>${esc(b.month)}</td><td>${esc(names('employees')[b.employee_id]||'—')}</td><td class="num">${iq(b.amount)}</td><td>${esc(b.notes||'حافز يدوي')}</td><td><button class="btn small danger" data-act="void" data-table="incentives" data-id="${esc(b.id)}">إلغاء</button></td></tr>`);
+ return `<div class="notice">الراتب الأساسي ثابت؛ الحافز اختياري ويُضاف يدوياً للشهر المختار. بقية الموظفين حدهم 15,000 د.ع بالشهر، أما مصطفى الف فحافزه مفتوح. الحافز يزيد استحقاق الراتب ولا يعتبر مبلغاً مدفوعاً حتى تسجل دفعة الراتب.</div>
+ <div class="panel">${header('استحقاق الرواتب '+state.month,'الأساس + الحوافز المعتمدة − المدفوع',`<button class="btn primary" data-act="incentive">+ إضافة حافز</button>`)}${table(['الموظف','الأساس','الحافز','الإجمالي','المدفوع','المتبقي','الحالة','إجراء'],rows,'لا توجد استحقاقات لهذا الشهر.')}</div>
+ <div class="panel">${header('سجل الحوافز اليدوية','تضاف للاستحقاق بمجرد اعتمادها')}${table(['الشهر','الموظف','الحافز','ملاحظات','إجراء'],bonusRows,'ماكو حوافز معتمدة لهذا الشهر.')}</div>
+ <div class="panel">${header('سجل دفع الرواتب','التحركات النقدية المسددة لهذا الشهر الوظيفي')}${table(['تاريخ الدفع','الموظف','المبلغ','من حساب','إجراء'],pays,'لم يتم تسجيل دفعات رواتب بعد.')}</div>`;
+}
+function clientsView(){
+ const rows=state.data.clients.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td class="num">${iq(x.contract_value)}</td><td>${isTrue(x.active)?pill('نشط'):pill('متوقف','gray')}</td><td><button class="btn small" data-act="edit-client" data-id="${esc(x.id)}">تعديل</button></td></tr>`);
+ return `<div class="notice blue">قيمة عقد العميل هنا معلومة مرجعية؛ لا تتحول إلى إيراد إلا بعد إصدار فاتورة عن الشهر. هذا يمنع احتساب عقود غير مؤكدة كأنها أرباح.</div><div class="panel">${header('عملاء خارطتي','قائمة العملاء والقيم المرجعية لعقودهم.',`<button class="btn primary" data-act="client">+ عميل جديد</button>`)}${table(['اسم العميل','قيمة العقد المرجعية','الحالة','الإجراء'],rows,'أضف أول عميل حتى تبدأ تسجيل الإيرادات.')}</div>`;
+}
+function employeesView(){
+ const current=state.data.employees.filter(x=>isTrue(x.active));
+ const inactive=state.data.employees.filter(x=>!isTrue(x.active));
+ const rows=current.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.role)}</td><td class="num">${iq(x.salary)}</td><td>${x.incentive_policy==='open'?'حافز مفتوح':x.incentive_policy==='none'?'بدون حوافز':'اختياري — حتى '+iq(x.incentive_limit||15000)}</td><td>${esc(x.start_month)}</td><td><button class="btn small" data-act="edit-employee" data-id="${esc(x.id)}">تعديل</button></td></tr>`);
+ const archived=inactive.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.role)}</td><td>${pill('غير فعّال','gray')}</td><td><button class="btn small" data-act="edit-employee" data-id="${esc(x.id)}">تعديل</button></td></tr>`);
+ return `<div class="notice">الحوافز ما تنضاف تلقائياً. تگدر تعتمدها بيدك من تبويب الرواتب. تعديل الراتب الأساسي ما يغيّر استحقاقات الشهور السابقة. اسم المصور «سيف / وسام» بعده يحتاج تأكيد.</div>
+ <div class="panel">${header('موظفو خارطتي الفعّالون','الراتب الأساس بالدينار العراقي، والحافز منفصل.',`<button class="btn primary" data-act="employee">+ موظف جديد</button>`)}${table(['الموظف','الاختصاص','الراتب الشهري','سياسة الحوافز','بداية الاحتساب','إجراء'],rows,'ماكو موظفين فعّالين.')}</div>
+ ${inactive.length?`<div class="panel">${header('الموظفون غير الفعّالين','محفوظون للأرشيف ولا يدخلون برواتب الأشهر الجديدة')}${table(['الموظف','الاختصاص','الحالة','إجراء'],archived,'')}</div>`:''}`;
+}
+function settingsView(){
+ const s=state.data.summary, recurring=state.data.recurring;
+ const rows=recurring.map(x=>`<tr><td>${esc(x.description)}</td><td>${esc(x.category)}</td><td class="num">${iq(x.amount)}</td><td>${esc(x.start_month)}</td><td>${isTrue(x.active)?pill('فعال'):pill('متوقف','gray')}</td><td><button class="btn small" data-act="toggle-recurring" data-id="${esc(x.id)}">${isTrue(x.active)?'إيقاف':'تفعيل'}</button></td></tr>`);
+ const trans=state.data.transfers.map(t=>`<tr><td>${esc(t.date)}</td><td>${accountName(t.from_account)}</td><td>${accountName(t.to_account)}</td><td class="num">${iq(t.amount)}</td><td><button class="btn small danger" data-act="void" data-table="transfers" data-id="${esc(t.id)}">إلغاء</button></td></tr>`);
+ return `<section class="grid2 equal"><div class="panel">${header('الحسابات والأرصدة','أدخل الرصيد الافتتاحي بتاريخ محدد')}<div class="mini-grid"><div class="balance"><small>النقد الحالي</small><b>${s.accounts.cash===null?'غير مثبت':iq(s.accounts.cash)}</b></div><div class="balance"><small>الرصيد المصرفي الحالي</small><b>${s.accounts.bank===null?'غير مثبت':iq(s.accounts.bank)}</b></div></div><div class="actions" style="margin-top:18px"><button class="btn dark" data-act="opening">تحديد الرصيد الافتتاحي</button><button class="btn" data-act="transfer">تحويل بين الحسابات</button></div></div>
+ <div class="panel">${header('قواعد العمل','منطق المحاسبة المعتمد')}<div class="stack"><div class="item"><div><b class="n">العملة</b><small>دينار عراقي (IQD)</small></div>IQD</div><div class="item"><div><b class="n">التوقيت</b><small>تعتمد التواريخ على بغداد</small></div>Asia/Baghdad</div><div class="item"><div><b class="n">الإيراد</b><small>حسب شهر الخدمة في الفاتورة</small></div>Accrual</div><div class="item"><div><b class="n">السيولة</b><small>حسب تاريخ القبض والدفع</small></div>Cash</div></div></div></section>
+ <div class="panel">${header('الالتزامات الشهرية الثابتة','يتم إنشاء قيد عن كل شهر جديد تلقائياً.',`<button class="btn primary" data-act="recurring">+ التزام متكرر</button>`)}${table(['البند','التصنيف','المبلغ','يبدأ من','الحالة','إجراء'],rows,'لا توجد بنود ثابتة.') }<p class="muted" style="font-size:11px;margin-bottom:0">لتغيير مبلغ التزام: أوقف القديم، وأضف بنداً جديداً يبدأ من الشهر القادم. القيود القديمة تبقى محفوظة.</p></div>
+ <div class="panel">${header('تحويلات الحسابات '+state.month,'التحويل الداخلي لا يعد إيراداً أو مصروفاً.')}${table(['التاريخ','من حساب','إلى حساب','المبلغ','إجراء'],trans,'ماكو تحويلات مسجلة بهذا الشهر.')}</div>`;
+}
+function opt(items){return items.map(o=>`<option value="${esc(o.value)}">${esc(o.label)}</option>`).join('');}
+function field(f){
+ const options=f.options?`<select name="${esc(f.key)}" ${f.required?'required':''}>${opt(f.options)}</select>`:
+ f.type==='checkbox'?`<input type="checkbox" name="${esc(f.key)}" ${f.value?'checked':''}>`:
+ f.type==='textarea'?`<textarea name="${esc(f.key)}" rows="3">${esc(f.value||'')}</textarea>`:
+ `<input name="${esc(f.key)}" type="${esc(f.type||'text')}" value="${esc(f.value??'')}" ${f.required?'required':''} ${f.min!==undefined?`min="${esc(f.min)}"`:''} ${f.max!==undefined?`max="${esc(f.max)}"`:''} ${f.type==='number'?'step="1"':''}>`;
+ return `<div class="field ${f.wide?'wide':''}"><label>${esc(f.label)}</label>${options}</div>`;
+}
+function showModal(title,fields,handler){$('#saveModal').style.display='';$('#modalTitle').textContent=title;$('#formFields').innerHTML=fields.map(field).join('');state.onSave=handler;$('#modalBg').classList.add('open');}
+function hideModal(){$('#modalBg').classList.remove('open');state.onSave=null;}
+const num=(key,label,value=0)=>({key,label,type:'number',value,required:true,min:0});
+const txt=(key,label,value='')=>({key,label,type:'text',value,required:true});
+const dateField=(key,label,value=today())=>({key,label,type:'date',value,required:true});
+const months=(key,label,value=state.month)=>({key,label,type:'month',value,required:true});
+const checks=(key,label,value)=>({key,label,type:'checkbox',value});
+const accounts=()=>({key:'account',label:'من / إلى حساب',options:[{value:'cash',label:'نقد'},{value:'bank',label:'حساب مصرفي'}]});
+const clientsSelect=()=>({key:'client_id',label:'العميل',required:true,options:state.data.clients.filter(x=>isTrue(x.active)).map(x=>({value:x.id,label:x.name}))});
+const optionalClient=()=>({key:'client_id',label:'ربط بعميل (اختياري)',options:[{value:'',label:'مصروف عام للشركة'},...state.data.clients.map(x=>({value:x.id,label:x.name}))]});
+function addClientModal(x){showModal(x?'تعديل عميل':'إضافة عميل',[txt('name','اسم العميل',x?.name),num('contract_value','قيمة العقد الشهرية المرجعية',x?.contract_value),...(x?[checks('active','العميل نشط',isTrue(x.active))]:[])],p=>x?api('updateClient',{...p,id:x.id,active:!!p.active}):api('addClient',p));}
+function addEmployeeModal(x){
+ const policy={key:'incentive_policy',label:'نظام الحوافز',options:[
+  {value:'manual_limited',label:'حافز يدوي حتى 15,000 د.ع بالشهر'},
+  {value:'open',label:'حافز يدوي مفتوح (حسب الموافقة)'},
+  {value:'none',label:'بدون حوافز'}]};
+ showModal(x?'تعديل موظف':'إضافة موظف',[txt('name','الاسم',x?.name),txt('role','الدور أو الاختصاص',x?.role),num('salary','الراتب الأساسي بالدينار',x?.salary),policy,...(x?[checks('active','الموظف نشط',isTrue(x.active))]:[months('start_month','بداية استحقاق الراتب')])],p=>x?api('updateEmployee',{...p,id:x.id,active:!!p.active}):api('addEmployee',p));
+ $('#modalForm [name=incentive_policy]').value=x?.incentive_policy||'manual_limited';
+}
+function incentiveModal(employeeId){
+ const d=state.data, eligible=d.employees.filter(x=>isTrue(x.active)&&x.incentive_policy!=='none'&&d.accruals.some(a=>a.employee_id===x.id));
+ const opts=eligible.map(e=>{
+  const current=(d.incentives||[]).filter(b=>b.employee_id===e.id).reduce((s,b)=>s+Number(b.amount),0);
+  const available=e.incentive_policy==='open'?null:Math.max(0,Number(e.incentive_limit||15000)-current);
+  return {employee:e,available};
+ }).filter(x=>x.available===null||x.available>0);
+ const selected=opts.find(x=>x.employee.id===employeeId)||opts[0];
+ if(!selected){toast('ماكو موظفين متاح إلهم حوافز إضافية بهذا الشهر',true);return;}
+ showModal('إضافة حافز للراتب',[{key:'employee_id',label:'الموظف',required:true,options:opts.map(x=>({value:x.employee.id,label:x.employee.name+' — '+(x.available===null?'حافز مفتوح':'المتاح '+format(x.available))}))},months('month','شهر الحافز',state.month),num('amount','قيمة الحافز بالدينار',selected.available===null?0:selected.available),{key:'notes',label:'سبب / تفاصيل الحافز (اختياري)',type:'text',wide:true}],p=>api('addIncentive',p));
+ const el=$('#modalForm [name=employee_id]');el.value=selected.employee.id;
+ el.addEventListener('change',()=>{const v=opts.find(x=>x.employee.id===el.value);$('#modalForm [name=amount]').value=v.available===null?'':v.available;});
+}
+
+function addInvoiceModal(){if(!state.data.clients.length){toast('أضف عميلاً أولاً',true);return;}showModal('فاتورة خدمات جديدة',[clientsSelect(),months('service_month','شهر الخدمة'),num('amount','قيمة الفاتورة'),dateField('due_date','تاريخ الاستحقاق'),{key:'description',label:'وصف الخدمة',type:'text',value:'خدمات تسويق وإنتاج محتوى',wide:true}],p=>api('addInvoice',p));}
+function addReceiptModal(id){
+ const list=state.data.invoices.filter(x=>x.remaining>0), invoice=list.find(x=>x.id===id)||list[0];if(!invoice){toast('لا توجد فواتير بانتظار القبض',true);return;}
+ showModal('تسجيل مبلغ مقبوض',[{key:'invoice_id',label:'الفاتورة',required:true,options:list.map(x=>({value:x.id,label:`${names('clients')[x.client_id]} — ${x.service_month} — متبقي ${format(x.remaining)}`}))},dateField('date','تاريخ القبض'),num('amount','المبلغ المقبوض',invoice.remaining),accounts(),{key:'notes',label:'ملاحظات',type:'text',wide:true}],p=>api('addReceipt',p));
+ const el=$('#modalForm [name=invoice_id]');el.value=invoice.id;el.addEventListener('change',()=>{$('#modalForm [name=amount]').value=list.find(x=>x.id===el.value)?.remaining||0;});
+}
+function addExpenseModal(){showModal('تسجيل مصروف',[dateField('date','تاريخ الاستحقاق'),txt('category','التصنيف','إنتاج'),txt('description','وصف المصروف'),num('amount','المبلغ'),optionalClient(),checks('paid','تم دفع المصروف الآن',true),accounts(),{key:'notes',label:'ملاحظات',type:'text',wide:true}],p=>api('addExpense',{...p,paid:!!p.paid}));}
+function editExpenseModal(x){showModal('تعديل مصروف / تسجيل الدفع',[num('amount','المبلغ الصحيح',x.amount),checks('paid','تم دفع المصروف',isTrue(x.paid)),dateField('paid_at','تاريخ الدفع',x.paid_at||today()),{...accounts(),value:x.account||'cash'}],p=>api('updateExpense',{...p,id:x.id,paid:!!p.paid}));$('#modalForm [name=account]').value=x.account||'cash';}
+function payrollModal(employeeId){
+ const due=state.data.accruals.map(a=>({...a,amount:Number(a.amount)+(state.data.incentives||[]).filter(i=>i.employee_id===a.employee_id).reduce((s,i)=>s+Number(i.amount),0),paid:state.data.payroll.filter(p=>p.employee_id===a.employee_id&&!isTrue(p.voided)).reduce((s,p)=>s+Number(p.amount),0)})).filter(a=>a.amount>a.paid);
+ const row=due.find(a=>a.employee_id===employeeId)||due[0];if(!row){toast('جميع الاستحقاقات مدفوعة',true);return;}
+ showModal('تسجيل دفعة راتب',[{key:'employee_id',label:'الموظف',required:true,options:due.map(a=>({value:a.employee_id,label:`${a.name} — متبقي ${format(a.amount-a.paid)}`}))},months('month','شهر الراتب'),dateField('date','تاريخ الدفع'),num('amount','المبلغ المدفوع',row.amount-row.paid),accounts(),{key:'notes',label:'ملاحظات',type:'text',wide:true}],p=>api('addPayroll',p));
+ const sel=$('#modalForm [name=employee_id]');sel.value=row.employee_id;sel.addEventListener('change',()=>{const a=due.find(x=>x.employee_id===sel.value);$('#modalForm [name=amount]').value=a?a.amount-a.paid:0;});
+}
+function openingModal(){showModal('تثبيت الرصيد الافتتاحي',[dateField('opening_date','تاريخ بداية احتساب الرصيد'),num('cash','النقد في الصندوق'),num('bank','الرصيد المصرفي')],p=>api('saveOpeningBalances',p));}
+function transferModal(){showModal('تحويل بين الحسابات',[dateField('date','التاريخ'),{key:'from_account',label:'من حساب',options:[{value:'cash',label:'نقد'},{value:'bank',label:'حساب مصرفي'}]},{key:'to_account',label:'إلى حساب',options:[{value:'bank',label:'حساب مصرفي'},{value:'cash',label:'نقد'}]},num('amount','المبلغ'),{key:'notes',label:'وصف',type:'text',wide:true}],p=>api('addTransfer',p));}
+function recurringModal(){const next=state.month.split('-');const d=new Date(Date.UTC(Number(next[0]),Number(next[1]),1));const nextM=d.toISOString().slice(0,7);showModal('إضافة التزام شهري',[txt('description','اسم الالتزام'),txt('category','التصنيف'),num('amount','المبلغ الشهري'),months('start_month','بداية التطبيق',nextM)],p=>api('addRecurring',p));}
+async function voidRecord(table,id){const reason=prompt('اكتب سبب إلغاء هذا القيد (لن ينحذف؛ يبقى بسجل التغييرات):');if(reason===null)return;if(!reason.trim()){toast('سبب الإلغاء مطلوب',true);return;}await runMutation(()=>api('voidFinancialRecord',{table,id,reason}));}
+async function runMutation(fn){if(state.busy)return;setBusy(true);try{await fn();hideModal();toast('انحفظت العملية بنجاح');}catch(e){toast(e.message||'تعذر الحفظ',true);setBusy(false);return;}setBusy(false);await refresh();}
+const actions={
+ client:()=>addClientModal(),employee:()=>addEmployeeModal(),incentive:b=>incentiveModal(b?.dataset?.id),invoice:()=>addInvoiceModal(),receipt:b=>addReceiptModal(b.dataset.id),expense:()=>addExpenseModal(),
+ 'edit-expense':b=>editExpenseModal(state.data.expenses.find(x=>x.id===b.dataset.id)),
+ pay:b=>payrollModal(b.dataset.id),'edit-client':b=>addClientModal(state.data.clients.find(x=>x.id===b.dataset.id)),
+ 'edit-employee':b=>addEmployeeModal(state.data.employees.find(x=>x.id===b.dataset.id)),opening:()=>openingModal(),transfer:()=>transferModal(),recurring:()=>recurringModal(),
+ void:b=>voidRecord(b.dataset.table,b.dataset.id),
+ 'toggle-recurring':b=>{const row=state.data.recurring.find(x=>x.id===b.dataset.id);if(!row)return;if(confirm('تغيير حالة هذا الالتزام للأشهر الجديدة؟'))runMutation(()=>api('toggleRecurring',{id:row.id,active:!isTrue(row.active)}));}
+};
+document.addEventListener('click',e=>{
+ const tab=e.target.closest('[data-tab]');if(tab){changeTab(tab.dataset.tab);return;}
+ const act=e.target.closest('[data-act]');if(act){actions[act.dataset.act]?.(act);}
+});
+$('#modalForm').addEventListener('submit',e=>{
+ e.preventDefault();if(!state.onSave||state.busy)return;
+ const out={};new FormData(e.target).forEach((v,k)=>out[k]=v);
+ e.target.querySelectorAll('input[type=checkbox]').forEach(el=>out[el.name]=el.checked);
+ runMutation(()=>state.onSave(out));
+});
+$('#closeModal').addEventListener('click',hideModal);$('#cancelModal').addEventListener('click',hideModal);
+$('#modalBg').addEventListener('click',e=>{if(e.target.id==='modalBg')hideModal();});
+$('#month').value=state.month;$('#month').addEventListener('change',e=>{state.month=e.target.value;refresh();});
+$('#refresh').addEventListener('click',refresh);
+$('#quick').addEventListener('click',()=>{showModal('اختيار نوع الحركة',[],null);$('#formFields').innerHTML=['invoice|فاتورة إيراد','expense|مصروف جديد','receipt|قبض من عميل','pay|دفعة راتب','incentive|حافز راتب','transfer|تحويل بين الحسابات'].map(s=>{const [key,label]=s.split('|');return `<button type="button" class="btn" data-act="${key}">${label}</button>`}).join('');$('#saveModal').style.display='none';});
+refresh();
+</script>
+</body>
+</html>
